@@ -42,8 +42,6 @@ export async function getWeather({
 
 export async function getGeocode({
   cityName,
-  // stateCode,
-  // countryCode,
   limit = 1,
 }: GeocodeParams): Promise<Geocode | undefined> {
   try {

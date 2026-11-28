@@ -1,6 +1,6 @@
 # About this project
 
-This is a weather app based off this tutorial from Austin Davis: https://www.youtube.com/watch?v=M-iV9R3kLNA&t=16674s.
+This is my capstone project, a weather app based off this tutorial from Austin Davis: https://www.youtube.com/watch?v=M-iV9R3kLNA&t=16674s. I have used the tutorial as a baseline and will be adding additional functionality.
 
 The application can be accessed here: [Weather app](https://weather-project-cyan-five.vercel.app/)
 
@@ -19,7 +19,7 @@ The application can be accessed here: [Weather app](https://weather-project-cyan
 
 - Error boundaries
 - Use the Activity component where needed
-- Make the app responsive
+- Make the app fully responsive
 - Introduce motion (nice to have)
 
 <!-- <br> -->

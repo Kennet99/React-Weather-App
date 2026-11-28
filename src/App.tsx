@@ -1,7 +1,7 @@
 import { Suspense, useState } from "react";
 // import type { JSX } from "react/jsx-runtime";
 // import { getWeather } from "./api";
-import { useQuery } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
 // import { useSuspenseQuery } from "@tanstack/react-query";
 import "./App.css";
 // import Card from "./components/cards/Card";
@@ -24,6 +24,8 @@ import SidePanel from "./components/SidePanel";
 import { X, SquareMenu } from "lucide-react";
 import { Input } from "./components/ui/input";
 import { Button } from "./components/ui/button";
+import { ErrorBoundary } from "react-error-boundary";
+import ErrorComponent from "./components/cards/ErrorFallback";
 
 export const App = () => {
   // const { data } = useSuspenseQuery({
@@ -36,7 +38,7 @@ export const App = () => {
     lon: 50,
   });
 
-  const [location, setLocation] = useState<string>("New York");
+  const [location, setLocation] = useState<string>("London");
 
   const [searchQuery, setSearchQuery] = useState<string>("");
 
@@ -47,10 +49,16 @@ export const App = () => {
   const [isSidePanelOpen, setIsSidePanelOpen] = useState<boolean>(false);
 
   // Tanstack React Query for fetching geocode data based on the location
-  const { data: geocodeData } = useQuery({
+  const { data: geocodeData } = useSuspenseQuery({
     queryKey: ["geocode", location],
     queryFn: () => getGeocode({ cityName: location }),
   });
+
+  function resetSearch() {
+    setSearchQuery("");
+    setSearched(false);
+    setLocation("London");
+  }
 
   // console.log("Location data:", data);
 
@@ -98,26 +106,26 @@ export const App = () => {
                   aria-label="Search for a location"
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
+                  placeholder="Search for a location"
                 />
-                {searched ||
-                  (searchQuery !== "" && (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label="Clear search"
-                      className="absolute right-0.5 top-1/2 -translate-y-1/2"
-                      onClick={clearSearch}
-                      disabled={searchQuery === ""}
-                    >
-                      <X />
-                    </Button>
-                  ))}
+                {searchQuery !== "" && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label="Clear search"
+                    className="absolute right-0.5 top-1/2 -translate-y-1/2"
+                    onClick={clearSearch}
+                    disabled={searchQuery === ""}
+                  >
+                    <X />
+                  </Button>
+                )}
               </div>
             </form>
           </div>
           <div className="flex gap-2 flex-col">
-            <h1>Location</h1>
+            <h1>Popular cities</h1>
             <LocationDropdown
               location={location}
               setLocation={setLocation}
@@ -136,28 +144,37 @@ export const App = () => {
           <Map coords={coords} onMapClick={onMapClick} mapType={mapType} />
           <MapLegend mapType={mapType} />
         </div>
-        <Suspense
-          fallback={
-            <>
-              <CurrentSkeleton />
-              <DailySkeleton />
-              <HourlySkeleton />
-              <AdditionalInfoSkeleton />
-            </>
-          }
+        <ErrorBoundary
+          resetKeys={[searchQuery]}
+          onReset={resetSearch}
+          fallbackRender={({ resetErrorBoundary }) => (
+            <ErrorComponent resetErrorBoundary={resetErrorBoundary} />
+          )}
         >
-          <CurrentWeather
-            title={
-              location === "custom"
-                ? `Current weather`
-                : `Current weather for ${location}`
+          <Suspense
+            fallback={
+              <>
+                <CurrentSkeleton />
+                <DailySkeleton />
+                <HourlySkeleton />
+                <AdditionalInfoSkeleton />
+              </>
             }
-            coords={coords}
-          />
-          <DailyForecast title="Daily forecast" coords={coords} />
-          <HourlyForecast title="Hourly forecast" coords={coords} />
-          <AdditionalInfo title="Additional info" coords={coords} />
-        </Suspense>
+          >
+            <CurrentWeather
+              title={
+                location === "custom"
+                  ? `Current weather`
+                  : `Current weather for ${location}`
+              }
+              coords={coords}
+            />
+            <DailyForecast title="Daily forecast" coords={coords} />
+            <HourlyForecast title="Hourly forecast" coords={coords} />
+            <AdditionalInfo title="Additional info" coords={coords} />
+          </Suspense>
+        </ErrorBoundary>
+
         {/* <pre>{JSON.stringify(data, null, 2)}</pre> */}
       </div>
       <SidePanel

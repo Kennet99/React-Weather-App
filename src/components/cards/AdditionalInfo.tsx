@@ -1,9 +1,10 @@
 import Card from "./Card";
-import { useSuspenseQuery } from "@tanstack/react-query";
-import { getWeather } from "../../api";
-import type { WeatherSchema } from "../../schemas/weatherSchema";
+// import { useSuspenseQuery } from "@tanstack/react-query";
+// import { getWeather } from "../../api";
+// import type { WeatherSchema } from "../../schemas/weatherSchema";
 // import WeatherIcon from "../WeatherIcon";
 import type { WeatherComponent } from "../../types";
+import { useWeather } from "../../hooks/useWeather";
 
 type FormatComponentProps = {
   value: string;
@@ -38,7 +39,8 @@ const rows = [
 ] as const;
 
 export default function AdditionalInfo({ title, coords }: WeatherComponent) {
-  const { lat, lon } = coords;
+  // const { lat, lon } = coords;
+  /* OLD: useSuspenseQuery
   const { data } = useSuspenseQuery({
     queryKey: ["weather", lat, lon],
     queryFn: () =>
@@ -46,7 +48,8 @@ export default function AdditionalInfo({ title, coords }: WeatherComponent) {
         lat,
         lon,
       }) as Promise<WeatherSchema>,
-  });
+  });*/
+  const { data } = useWeather(coords);
   return (
     <Card title={title}>
       {rows.map(({ label, value }) => (

@@ -23,11 +23,11 @@ export default function LocationDropdown({
   isDisabled,
 }: LocationDropdownProps) {
   const Cities = [
+    { label: "London", value: "london" },
     { label: "New York", value: "new_york" },
     { label: "Los Angeles", value: "los_angeles" },
-    { label: "Chicago", value: "chicago" },
-    { label: "Houston", value: "houston" },
-    { label: "Phoenix", value: "phoenix" },
+    { label: "Paris", value: "paris" },
+    { label: "Madrid", value: "madrid" },
   ];
 
   return (
@@ -41,12 +41,12 @@ export default function LocationDropdown({
         <SelectValue placeholder="Select City" />
       </SelectTrigger>
       <SelectContent className="z-1001">
-        {location === "Custom" && (
-          <SelectItem value="Custom">Custom</SelectItem>
+        {location === "custom" && (
+          <SelectItem value="custom">Custom</SelectItem>
         )}
         <SelectGroup>
           {Cities.map((item) => (
-            <SelectItem key={item.value} value={item.label}>
+            <SelectItem key={item.value} value={item.value}>
               {item.label}
             </SelectItem>
           ))}
