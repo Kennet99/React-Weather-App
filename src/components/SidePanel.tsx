@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { getAirPollution } from "../api";
+import { getAirPollution } from "../API";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import type { Coords } from "../types";
 import Card from "./cards/Card";
