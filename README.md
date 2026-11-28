@@ -2,6 +2,8 @@
 
 This is a weather app based off this tutorial from Austin Davis: https://www.youtube.com/watch?v=M-iV9R3kLNA&t=16674s.
 
+The application can be accessed here: [Weather app](https://weather-project-cyan-five.vercel.app/)
+
 **This project is for me to learn the following:**
 
 - React with TypeScript
@@ -15,9 +17,10 @@ This is a weather app based off this tutorial from Austin Davis: https://www.you
 
 **What's next for me to learn / implement:**
 
-- [] Error boundaries
-- [] Make the app responsive
-- [] Introduce motion
+- Error boundaries
+- Use the Activity component where needed
+- Make the app responsive
+- Introduce motion (nice to have)
 
 <!-- <br> -->
 

@@ -14,11 +14,13 @@ export type LocationDropdownProps = {
   location: string;
   //   setLocation: (location: string) => void;
   setLocation: Dispatch<SetStateAction<string>>;
+  isDisabled: boolean;
 };
 
 export default function LocationDropdown({
   location,
   setLocation,
+  isDisabled,
 }: LocationDropdownProps) {
   const Cities = [
     { label: "New York", value: "new_york" },
@@ -33,8 +35,9 @@ export default function LocationDropdown({
       items={Cities}
       value={location}
       onValueChange={(value) => setLocation(value ?? "")}
+      disabled={isDisabled}
     >
-      <SelectTrigger className="w-[180px]">
+      <SelectTrigger className="w-45">
         <SelectValue placeholder="Select City" />
       </SelectTrigger>
       <SelectContent className="z-1001">

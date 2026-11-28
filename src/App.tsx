@@ -21,7 +21,9 @@ import DailySkeleton from "./components/skeletons/DailySkeleton";
 import HourlySkeleton from "./components/skeletons/HourlySkeleton";
 import AdditionalInfoSkeleton from "./components/skeletons/AdditionalInfoSkeleton";
 import SidePanel from "./components/SidePanel";
-import { SquareMenu } from "lucide-react";
+import { X, SquareMenu } from "lucide-react";
+import { Input } from "./components/ui/input";
+import { Button } from "./components/ui/button";
 
 export const App = () => {
   // const { data } = useSuspenseQuery({
@@ -35,6 +37,10 @@ export const App = () => {
   });
 
   const [location, setLocation] = useState<string>("New York");
+
+  const [searchQuery, setSearchQuery] = useState<string>("");
+
+  const [searched, setSearched] = useState<boolean>(false);
 
   const [mapType, setMapType] = useState<string>("clouds_new");
 
@@ -54,6 +60,23 @@ export const App = () => {
     setLocation("custom");
   };
 
+  function handleSearch(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSearched(false);
+    const query = searchQuery.trim();
+    if (query === "") return;
+    console.log("Searched for:", query);
+    setLocation(query);
+    setSearched(true);
+  }
+
+  function clearSearch() {
+    setSearchQuery("");
+    setSearched(false);
+  }
+
+  const isCustomLocation = location === "custom" || searched;
+
   const coords =
     location === "custom"
       ? coordinates
@@ -66,9 +89,40 @@ export const App = () => {
           {JSON.stringify(data?.current, null, 2)}
         </Card> */}
         <div className="flex gap-4 items-end">
+          <div className="flex gap-2 flex-col w-64">
+            <h1>Search</h1>
+            <form className="w-full" onSubmit={handleSearch}>
+              <div className="relative w-full">
+                <Input
+                  className="pr-10"
+                  aria-label="Search for a location"
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                />
+                {searched ||
+                  (searchQuery !== "" && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-sm"
+                      aria-label="Clear search"
+                      className="absolute right-0.5 top-1/2 -translate-y-1/2"
+                      onClick={clearSearch}
+                      disabled={searchQuery === ""}
+                    >
+                      <X />
+                    </Button>
+                  ))}
+              </div>
+            </form>
+          </div>
           <div className="flex gap-2 flex-col">
             <h1>Location</h1>
-            <LocationDropdown location={location} setLocation={setLocation} />
+            <LocationDropdown
+              location={location}
+              setLocation={setLocation}
+              isDisabled={isCustomLocation}
+            />
           </div>
           <div className="flex gap-2 flex-col">
             <h1>Map type</h1>

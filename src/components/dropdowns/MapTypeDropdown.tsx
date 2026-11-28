@@ -34,7 +34,7 @@ export default function MapTypeDropdown({
       value={mapType}
       onValueChange={(value) => setMapType(value ?? "")}
     >
-      <SelectTrigger className="w-[180px]">
+      <SelectTrigger className="w-45">
         <SelectValue placeholder="Select Map Type" />
       </SelectTrigger>
       <SelectContent>
