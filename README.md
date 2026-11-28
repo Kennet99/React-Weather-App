@@ -7,8 +7,9 @@ The application can be accessed here: [Weather app](https://weather-project-cyan
 **This project is for me to learn the following:**
 
 - React with TypeScript
-- TanStack Query & fetching
+- TanStack Query & fetching (with suspense query)
 - Custom hooks
+- Error boundaries
 - Tailwind with clsx
 - Testing with Vitest
 - Using shadcn components
@@ -17,7 +18,6 @@ The application can be accessed here: [Weather app](https://weather-project-cyan
 
 **What's next for me to learn / implement:**
 
-- Error boundaries
 - Use the Activity component where needed
 - Make the app fully responsive
 - Introduce motion (nice to have)
