@@ -9,15 +9,15 @@ The application can be accessed here: [Weather app](https://weather-project-cyan
 - React with TypeScript
 - TanStack Query & fetching
 - Custom hooks
-- Error boundaries
-- Testing with Vitest
 - Tailwind with clsx
+- Testing with Vitest
 - Using shadcn components
 
 > I have intentionally not made the app responsive and sacrificed some aesthetics because I want to focus on nailing the logic. This code has been hand written but I have also lightly used AI to assist with debugging and expediting some boilerplate (mainly with tab autocomplete).
 
 **What's next for me to learn / implement:**
 
+- Error boundaries
 - Use the Activity component where needed
 - Make the app fully responsive
 - Introduce motion (nice to have)
