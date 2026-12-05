@@ -21,8 +21,6 @@ export type Map = {
   mapType: string;
 };
 
-const API_Key = import.meta.env.VITE_API_KEY;
-
 export default function Map({ coords, onMapClick, mapType }: Map) {
   const { lat, lon } = coords;
   return (
@@ -40,7 +38,7 @@ export default function Map({ coords, onMapClick, mapType }: Map) {
       />
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url={`https://tile.openweathermap.org/map/${mapType}/{z}/{x}/{y}.png?appid=${API_Key}`}
+        url={`/api/weather?type=tile&layer=${encodeURIComponent(mapType)}&z={z}&x={x}&y={y}`}
       />
       <Marker position={[lat, lon]}>
         <Popup>
@@ -61,7 +59,7 @@ function MapClick({
   const map = useMap();
   map.panTo([lat, lon]);
   map.on("click", (e) => {
-    const { lat, lng: lon } = e.latlng;
+    const { lat, lng: lon } = e.latlng.wrap();
     onMapClick(lat, lon);
     console.log("Map clicked at", { lat, lon });
   });

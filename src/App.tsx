@@ -13,7 +13,7 @@ import AdditionalInfo from "./components/cards/AdditionalInfo";
 import LocationDropdown from "./components/dropdowns/LocationDropdown";
 // import type { Geocode } from "./schemas/geocodeSchema";
 import type { Coords } from "./types";
-import { getGeocode } from "./api";
+import { getGeocode } from "../api/api";
 import MapTypeDropdown from "./components/dropdowns/MapTypeDropdown";
 import MapLegend from "./components/MapLegend";
 import CurrentSkeleton from "./components/skeletons/CurrentSkeleton";
