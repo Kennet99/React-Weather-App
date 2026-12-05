@@ -4,28 +4,6 @@ This is my capstone project, a weather app based off this [YouTube tutorial from
 
 The application can be accessed here: [Weather app](https://weather-project-cyan-five.vercel.app/)
 
-## Running locally and deploying
-
-The app uses a Vercel Function for weather data and map tiles so the
-`OPENWEATHER_API_KEY` stays on the server. Configure that variable as a Secret
-for the Development, Preview, and Production environments in Vercel. Redeploy
-after changing an environment variable. If a key was previously exposed via
-`VITE_API_KEY`, rotate it.
-
-For local development, install dependencies, link the project with
-`npx vercel@latest link`, and run `npx vercel@latest dev`. Use the URL printed by
-Vercel rather than Vite's direct URL: `npm run dev` alone does not run the
-function. If the Development secret is not available locally, set
-`OPENWEATHER_API_KEY` in your shell before starting Vercel. Do not commit the key.
-Stop any existing `npm run dev` process before starting Vercel; both commands
-cannot run Vite for this project at the same time.
-
-The function validates requests and caches map tiles, but it is publicly
-accessible. Configure rate limiting in the Vercel Firewall to limit abuse and
-unexpected OpenWeather charges.
-
-Run `npm run test:api` with Node.js 22.18 or later to test the proxy.
-
 **This project is for me to learn the following:**
 
 - React with TypeScript
@@ -36,7 +14,7 @@ Run `npm run test:api` with Node.js 22.18 or later to test the proxy.
 - Tailwind with clsx
 - Using shadcn components
 
-> I have intentionally not made the app responsive and sacrificed some aesthetics because I want to focus on nailing the logic. This code has been hand written but I have also lightly used AI to assist with debugging and expediting some boilerplate (mainly with tab autocomplete).
+> I have intentionally not made the app responsive and sacrificed some aesthetics because I want to focus on nailing the logic. This code has been hand written but I have also lightly used AI to assist with debugging and expediting some boilerplate (mainly with tab autocomplete) as well as deploying my API key to the server.
 
 **What's next for me to learn / implement:**
 
