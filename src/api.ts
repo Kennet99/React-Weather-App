@@ -1,12 +1,9 @@
-import {
-  weatherSchema,
-  type WeatherSchema,
-} from "../src/schemas/weatherSchema";
-import { GeocodeSchema, type Geocode } from "../src/schemas/geocodeSchema";
+import { weatherSchema, type WeatherSchema } from "./schemas/weatherSchema";
+import { GeocodeSchema, type Geocode } from "./schemas/geocodeSchema";
 import {
   AirPollutionSchema,
   type AirPollution,
-} from "../src/schemas/airPollutionSchema";
+} from "./schemas/airPollutionSchema";
 
 type Coords = {
   lat: number;

@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import type { Coords } from "../types";
-import { getWeather } from "../../api/api";
+import { getWeather } from "../api";
 
 export function useWeather(coords: Coords) {
   const { lat, lon } = coords;
